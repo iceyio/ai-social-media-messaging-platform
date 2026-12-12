@@ -28,6 +28,7 @@ jobs:
         env:
           DATABASE_URL: postgresql://user:pass@localhost:5432/kausap
       - run: npx tsc --noEmit
+      - run: npm run lint
       - run: npm test
       - run: npm run build
 
@@ -45,5 +46,6 @@ jobs:
           cache-dependency-path: kausap-frontend/package-lock.json
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run lint
       - run: npm test
       - run: npm run build

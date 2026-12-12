@@ -4,7 +4,7 @@ Guidance for AI coding agents (Claude Code, Gemini CLI, Codex, etc.) working in 
 
 ## Layout
 
-Kausap = multi-tenant Facebook Messenger chatbot SaaS (RAG over uploaded docs, configurable AI replies, live human inbox). This monorepo contains `kausap-backend/` and `kausap-frontend/` as two separate packages, each with its own `package.json`, `.env`, and `node_modules`. Run commands from inside the relevant subdir. Backend has vitest (`npm test`, single file: `npx vitest run src/__tests__/limits.test.ts`); frontend has vitest too (`npm test`) plus `npm run typecheck` (strict TypeScript); neither has a linter.
+Kausap = multi-tenant Facebook Messenger chatbot SaaS (RAG over uploaded docs, configurable AI replies, live human inbox). This monorepo contains `kausap-backend/` and `kausap-frontend/` as two separate packages, each with its own `package.json`, `.env`, and `node_modules`. Run commands from inside the relevant subdir. Backend has vitest (`npm test`, single file: `npx vitest run src/__tests__/limits.test.ts`); frontend has vitest too (`npm test`) plus `npm run typecheck` (strict TypeScript, pinned to TS 6 because typescript-eslint cannot parse with TS 7). Both run ESLint via `npm run lint` (flat `eslint.config.js`; `no-explicit-any` off; frontend uses only the classic `rules-of-hooks`/`exhaustive-deps` hook rules).
 
 `kausap-backend/.agents|.claude|.cursor/skills` are Prisma-generated skills (`prisma skills sync` postinstall), not project rules.
 
@@ -13,7 +13,7 @@ Kausap = multi-tenant Facebook Messenger chatbot SaaS (RAG over uploaded docs, c
 - Commit every logical change separately. Keep commit messages short and direct with no em dashes.
 - Never commit secrets or runtime data: `.env`, keys, `dist/`, `kausap-backend/uploads/`. Only `.env.example` belongs in git.
 - Never bypass security boundaries: fail-closed Meta/Stripe webhook signature checks, `safeFetch` SSRF validation, `decryptSecret` for page tokens, `isTrustedOrigin` cookie checks, `tokenVersion` checks.
-- After editing a package, run its typecheck and `npm test`.
+- After editing a package, run its typecheck, `npm run lint` and `npm test`.
 
 ## Commands
 
