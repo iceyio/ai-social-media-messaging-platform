@@ -18,7 +18,7 @@ const PAYMENTS_ENABLED = process.env.PAYMENTS_ENABLED === "true";
 // 1. Fetch current prepaid billing status
 billingRouter.get("/status", requireAuth, async (req: AuthRequest, res: Response): Promise<any> => {
   try {
-    const workspaceId = req.user?.workspaceId!;
+    const workspaceId = req.user!.workspaceId;
     const status = await getActiveWorkspacePlan(workspaceId);
 
     return res.json({
@@ -49,7 +49,7 @@ billingRouter.post(
     }
 
     try {
-      const workspaceId = req.user?.workspaceId!;
+      const workspaceId = req.user!.workspaceId;
       const user = await prisma.user.findUnique({
         where: { id: req.user?.userId },
       });
@@ -98,7 +98,7 @@ billingRouter.post(
   idempotent,
   async (req: AuthRequest, res: Response): Promise<any> => {
     try {
-      const workspaceId = req.user?.workspaceId!;
+      const workspaceId = req.user!.workspaceId;
       const eligibility = await checkRefundEligibility(workspaceId);
 
       if (!eligibility.eligible) {

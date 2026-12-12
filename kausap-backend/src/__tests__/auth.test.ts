@@ -334,7 +334,7 @@ describe("facebook sign-in", () => {
     stubFacebook({ id: "fb1", name: "Ana", email: "ana@x.co" });
     prisma.user.findUnique.mockResolvedValue(null);
     prisma.user.findFirst.mockResolvedValue(user({ emailVerifiedAt: null }));
-    prisma.user.update.mockImplementation(async ({ data }: any) =>
+    prisma.user.update.mockImplementation(async () =>
       user({ passwordHash: null, facebookId: "fb1", emailVerifiedAt: new Date(), ...({} as any), workspace: { plan: "STARTER" } }),
     );
 

@@ -1,6 +1,5 @@
 import { Router, Request, Response } from "express";
 import bcrypt from "bcryptjs";
-import crypto from "crypto";
 import { prisma } from "../lib/prisma.js";
 import type { User, WorkspaceRole } from "../types/api.js";
 import { authLimiter } from "../middleware/rateLimiter.js";

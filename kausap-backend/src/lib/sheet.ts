@@ -60,6 +60,7 @@ export async function fetchSheetText(input: string): Promise<string> {
     if (err instanceof UnexpectedContentError) {
       throw new Error(
         'Could not read that sheet. Share it as "Anyone with the link can view" and try again.',
+        { cause: err },
       );
     }
     throw err;
