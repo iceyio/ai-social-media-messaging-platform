@@ -76,7 +76,7 @@ flowchart LR
 
 | Layer                 | Stack                                                                                                                                            |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Backend**           | Node 20 · TypeScript (ESM) · Express 5 · Prisma 7 · BullMQ · Socket.IO · Nodemailer · Vitest                                                     |
+| **Backend**           | Node 24 · TypeScript (ESM) · Express 5 · Prisma 7 · BullMQ · Socket.IO · Nodemailer · Vitest                                                     |
 | **Frontend**          | React 18 · TypeScript (strict) · Vite 5 · Tailwind CSS 4 · TanStack Router, Query & Virtual · Socket.IO Client · OGL · Vitest                    |
 | **Data & Cache**      | PostgreSQL 16 (`pgvector/pgvector:pg16`, `vector(768)`) · Redis 7                                                                                |
 | **AI & Integrations** | Google Gemini (`@google/genai`), OpenAI & compatible endpoints (`openai`), Anthropic (`@anthropic-ai/sdk`) · Meta Graph / Messenger API · Stripe |
