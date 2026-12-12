@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { Sun, Moon, Eye, EyeOff, Mail } from "lucide-react";
+import { Sun, Moon, Eye, EyeOff } from "lucide-react";
 import { apiFetch } from "../../../lib/api";
 import { useAuth } from "../../../context/AuthContext";
 import { useTheme } from "../../../context/ThemeContext";

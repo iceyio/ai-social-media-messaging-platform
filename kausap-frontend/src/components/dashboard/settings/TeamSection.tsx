@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { Copy, Mail, Plus, Trash2, Users } from "lucide-react";
+import { Copy, Mail, Trash2 } from "lucide-react";
 import { apiFetch } from "../../../lib/api";
 import { useAuth } from "../../../context/AuthContext";
 import { useToast } from "../../../context/ToastContext";
@@ -19,7 +19,6 @@ export function TeamSection({ onUpgrade }: { onUpgrade: () => void }) {
   const confirm = useConfirm();
   const queryClient = useQueryClient();
   const isOwner = currentUser?.role === "OWNER";
-  const ownerOnlyTitle = isOwner ? undefined : "Only the workspace owner can do this.";
 
   const membersQuery = useMembers({ enabled: !isStarter });
   // The invite list is owner-only on the server.

@@ -25,7 +25,7 @@ void main() {
 
 const ORIGINAL_QUALITY = 60;
 
-const buildFragment = (iterations: number) => {
+const buildFragment = () => {
   return `#version 300 es
 precision highp float;
 uniform vec2 iResolution;
@@ -154,7 +154,7 @@ export const Plasma = ({
     const geometry = new Triangle(gl);
     const program = new Program(gl, {
       vertex: vertex,
-      fragment: buildFragment(iterations),
+      fragment: buildFragment(),
       uniforms: {
         iTime: { value: 0 },
         iResolution: { value: new Float32Array([1, 1]) },
@@ -244,7 +244,7 @@ export const Plasma = ({
         mouseUniform[1] = mousePos.current.y;
       }
 
-      let timeValue = (t - t0) * 0.001;
+      const timeValue = (t - t0) * 0.001;
       if (direction === "pingpong") {
         const pingpongDuration = 10;
         const segmentTime = timeValue % pingpongDuration;
@@ -327,7 +327,9 @@ export const Plasma = ({
       }
       try {
         containerEl?.removeChild(canvas);
-      } catch {}
+      } catch {
+        // canvas already detached
+      }
     };
   }, [
     color,

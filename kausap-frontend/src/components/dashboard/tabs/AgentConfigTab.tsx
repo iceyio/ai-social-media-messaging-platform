@@ -7,7 +7,6 @@ import {
   FileText,
   RotateCcw,
   Pencil,
-  ChevronDown,
   Smile,
   Briefcase,
   Coffee,
@@ -386,11 +385,6 @@ export function AgentConfigTab() {
     removeDoc.mutate(doc, { onError: (err) => toast.error((err as Error).message) });
   };
 
-  const currentToneObj = TONES.find((t) => t.value === tone) || TONES[0];
-  const currentLengthObj =
-    ANSWER_LENGTHS.find((l) => l.value === answerLength) || ANSWER_LENGTHS[0];
-  const ToneIcon = currentToneObj.icon;
-  const LengthIcon = currentLengthObj.icon;
 
   const cardStyle: CSSProperties = {
     background: "var(--overlay-xs)",

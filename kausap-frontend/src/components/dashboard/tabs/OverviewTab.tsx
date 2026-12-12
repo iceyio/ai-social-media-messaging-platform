@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { ArrowUpRight, ChevronDown, Check, MessageSquare, BarChart3 } from "lucide-react";
+import { ArrowUpRight, MessageSquare, BarChart3 } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext";
 import { useSessions } from "../../../lib/queries";
 import { Card, StatCard, Avatar, Badge, CustomSelect, EmptyState, ErrorState, Skeleton, SkeletonGroup } from "../ui";
