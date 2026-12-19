@@ -7,7 +7,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/isaiah76/ai-social-media-messaging-platform/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/isaiah76/ai-social-media-messaging-platform/ci.yml?branch=main&style=flat-square&label=CI" alt="CI" /></a>
+  <a href="https://github.com/iceyio/ai-social-media-messaging-platform/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/iceyio/ai-social-media-messaging-platform/ci.yml?branch=main&style=flat-square&label=CI" alt="CI" /></a>
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Node.js-24-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js 24" />
   <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 18" />
